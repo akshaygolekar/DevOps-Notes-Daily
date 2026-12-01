@@ -28,11 +28,11 @@ ecr to ec2 connection
 s3 to ec2 connection
 
 
-					                                             s3
-					                                              |
+					                                  s3
+					                                    |
 1: seller backend to run -> GitHub -> docker -> ecr -> ec2 <- secrets/env 
-				                                                |
-        	                 	                        database
+				                                       |
+        	                 	                 database
 
 
 
