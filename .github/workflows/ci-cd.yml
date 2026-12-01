@@ -1,4 +1,5 @@
-name: 'CI/CD Pipeline Example'
+
+name: CI/CD Pipeline Example
 
 # TRIGGERS
 on:
@@ -9,13 +10,13 @@ on:
     tags:
       - 'v*'
 
-    pull_request:
-      branches:
-        - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
 
-  # JOB 1: CONTINUOUS INTERGRATION
+  # JOB 1: CONTINUOUS INTEGRATION
   ci:
     name: Build and Test
     runs-on: ubuntu-latest
@@ -27,23 +28,23 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-         node-version: '20'
-         cache: 'npm'
+          node-version: '20'
+          cache: 'npm'
 
-         -name: Install Dependencies
-         run: npm ci
+      - name: Install Dependencies
+        run: npm ci
 
-        -name: Run Lint
+      - name: Run Lint
         run: npm run lint
 
-        -name: Run Tests
+      - name: Run Tests
         run: npm test
 
-        -name: Build Application
+      - name: Build Application
         run: npm run build
 
-  # JOB 2: STAGING DEPLOYMENT
 
+  # JOB 2: STAGING DEPLOYMENT
   deploy-staging:
     name: Deploy to Staging
     needs: ci
@@ -61,20 +62,23 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-        -name: Build and Push Staging Image
+      - name: Build and Push Staging Image
         uses: docker/build-push-action@v6
-        with: 
-        context: .
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-app:staging-${{ github.sha }} 
-        -name: Deploy to Staging Server
+        with:
+          context: .
+         push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/my-node-app:staging-${{ github.sha }}
+
+      - name: Deploy to Staging Server
         uses: appleboy/ssh-action@v1.2.0
         with:
-         host: ${{ secrets.STAGING_HOST }}
-         username: ${{ secrets.STAGING_USER }}
-         key: ${{ secrets.STAGING_SSH_KEY }}
-         script: /
+          host: ${{ secrets.STAGING_HOST }}
+          username: ${{ secrets.STAGING_USER }}
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
             cd /opt/my-node-app
-            export IMAGE
-        
-
+            export IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/my-node-app:staging-${{ github.sha }}
+            docker pull $IMAGE
+            docker stop my-node-app || true
+            docker rm my-node-app || true
+            docker run -d --name my-node-app -p 3000:3000 --restart always $IMAGE
