@@ -1,0 +1,38 @@
+new : Devops ci pipeline
+
+on:                       # pipeline trigger
+  push:                   #Runs when code is pushed
+    branches:            
+      - main              
+      - feature-login
+  pull_request:          #Run when PR is created
+    branches:
+      - main
+
+
+
+new: Devops ci pipeline 2
+
+on: 
+ push:
+    branches:
+     - main
+     - feature-login2
+pull_request:
+    branches:
+      - main
+
+
+
+
+new: Devops ci pipeline 3
+
+on:
+push:
+  branches:
+    - main
+    - feature-login 4
+pull_request:
+  branches:
+    -main
+    
