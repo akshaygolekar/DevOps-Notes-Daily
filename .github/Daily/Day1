@@ -2,3 +2,34 @@ Learn about harness tool for using levels,secrets,connectors,repositories just l
 and also Delegates is used for pipeline run like kubernetes,Dockers and also Deploy.
 
 Harness: Your main control center that automatically builds, tests, and launches your software without manual work.
+
+Account: The main company building—anything stored here can be used by everyone inside.
+
+Organization: Different departments inside that building (like Engineering or QA), keeping their own tools separate.
+
+Project: Your individual team's desk where you actually build and run pipelines for one specific app.
+
+Connectors: Passwords and links that plug Harness into your other apps like GitHub, Bitbucket, or AWS.
+
+Secrets: A locked safe inside Harness where you hide sensitive passwords and API keys so nobody can read them.
+
+Delegates: A small worker helper installed on your own server or laptop that actually runs the heavy tasks for Harness.
+
+Repository: The online folder (like GitHub or Bitbucket) where your app's code is saved.
+
+Pipelines: A step-by-step automated recipe (like "grab code ---> test it---> print Hello World--> launch app").
+
+Conditional Execution: Simple "if/then" rules—like "only launch the app if all tests pass."
+
+Storage (Inline vs. Remote): Choosing whether to save your pipeline recipe inside Harness (Inline) or inside your Git code folder (Remote).
+
+Notifications: Text or email alerts that ping you when something happens—like "Hey, click approve to continue!"
+===============================================================
+
+HashiCorp Vault: An outside, high-security bank vault where you keep passwords and let Harness borrow them when needed.
+
+Central Digital Locker: HashiCorp Vault securely stores sensitive data—like passwords, API keys, tokens, and certificates—in one encrypted place instead of leaving them inside your code or pipeline YAML files.
+
+Vault URL: The web address where your Vault server is hosted (for example, [http://127.0.0.1:8200](http://127.0.0.1:8200) locally or [https://vault.company.com](https://vault.company.com)), so Harness knows where to connect.
+
+Secret Engine: The storage plugin inside Vault that holds your credentials—most commonly the Key-Value (KV) engine, which stores secrets as key = value pairs (e.g., db_password = mypass123).
